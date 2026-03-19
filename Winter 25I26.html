@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>WiSo Prüfungsvorbereitung – Winter 2025/26</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:16px;background:#f5f5f7;color:#1a1a1a;min-height:100vh}
+#app{padding:.75rem;max-width:680px;margin:0 auto}
+.hdr{background:#fff;border-radius:16px;padding:1rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.hdr-title{font-size:16px;font-weight:600;color:#1a1a1a}
+.hdr-sub{font-size:12px;color:#666;margin-top:2px}
+.badge{font-size:13px;padding:5px 12px;border-radius:20px;background:#e8f0fe;color:#1a56db;font-weight:600;white-space:nowrap}
+.prog-wrap{background:#fff;border-radius:12px;padding:.75rem 1.25rem;margin-bottom:.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.prog-lbl{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:6px}
+.prog-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:4px;transition:width .5s ease}
+.sel-wrap{position:relative;margin-bottom:.75rem}
+.sel-wrap select{width:100%;padding:14px 44px 14px 16px;font-size:15px;border:2px solid #e5e7eb;border-radius:14px;background:#fff;color:#1a1a1a;appearance:none;-webkit-appearance:none;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sel-wrap select:focus{outline:none;border-color:#1a56db}
+.sel-wrap::after{content:'▾';position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:#666;font-size:20px}
+.panel{background:#fff;border-radius:16px;padding:1.1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.ptitle{font-size:11px;color:#888;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.ptag{font-size:12px;padding:4px 10px;border-radius:20px;background:#fef3c7;color:#92400e;display:inline-block;margin-bottom:.75rem;font-weight:600}
+.qtxt{font-size:15px;color:#1a1a1a;margin-bottom:1rem;line-height:1.65;white-space:pre-line}
+.pips{display:flex;gap:7px;margin-bottom:.75rem}
+.pip{width:11px;height:11px;border-radius:50%;background:#e5e7eb;flex-shrink:0}
+.pip.done{background:#16a34a}
+.pip.active{background:#1a56db}
+.qlbl{font-size:12px;color:#888;margin-bottom:.5rem}
+.mco{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:10px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;color:#1a1a1a;font-size:15px;cursor:pointer;line-height:1.4;min-height:52px;font-family:inherit;transition:border-color .15s,background .15s}
+.mco:active{background:#f3f4f6}
+.mco.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.mco.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.mco:disabled{cursor:default}
+.fb{font-size:14px;padding:12px 15px;border-radius:12px;margin-top:8px;line-height:1.55}
+.fb.correct{background:#f0fdf4;color:#15803d;border:1.5px solid #86efac}
+.fb.wrong{background:#fef2f2;color:#b91c1c;border:1.5px solid #fca5a5}
+textarea{width:100%;min-height:130px;font-size:15px;font-family:inherit;padding:12px 14px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;color:#1a1a1a;resize:vertical;line-height:1.5}
+textarea:focus{outline:none;border-color:#1a56db}
+.btnr{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{padding:13px 18px;font-size:14px;border:2px solid #e5e7eb;border-radius:12px;background:#fff;color:#1a1a1a;cursor:pointer;min-height:50px;font-family:inherit;font-weight:500;transition:background .15s}
+.btn:active{background:#f3f4f6}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.prim{background:#1a56db;color:#fff;border-color:#1a56db}
+.btn.prim:active{background:#1e40af}
+.btn.grn{background:#16a34a;color:#fff;border-color:#16a34a}
+.solbox{margin-top:12px;padding:14px;border-radius:12px;font-size:14px;color:#1a1a1a;line-height:1.65;background:#fffbeb;border:1.5px solid #fcd34d;white-space:pre-line}
+.solbox-title{color:#92400e;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;display:block;margin-bottom:6px}
+.selbst{margin-top:12px;padding:14px;border-radius:12px;background:#f8fafc;border:1.5px solid #e5e7eb}
+.selbst-title{font-size:13px;font-weight:600;margin-bottom:10px;color:#374151}
+.selbst-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.selbst-btn{padding:10px 8px;border:2px solid #e5e7eb;border-radius:10px;background:#fff;font-size:13px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3;min-height:54px}
+.selbst-btn:active{background:#f3f4f6}
+.selbst-btn.sel-0{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.selbst-btn.sel-1{border-color:#ea580c;background:#fff7ed;color:#9a3412}
+.selbst-btn.sel-2{border-color:#ca8a04;background:#fefce8;color:#854d0e}
+.selbst-btn.sel-3{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.rfbox{font-size:13px;color:#555;line-height:1.65}
+.rfbox h4{font-size:13px;font-weight:700;margin:10px 0 4px;color:#1a1a1a}
+.rfbox h4:first-child{margin-top:0}
+.rfbox p{margin-bottom:4px}
+.tabr{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:8px 16px;font-size:13px;border:2px solid #e5e7eb;border-radius:20px;background:#fff;color:#666;cursor:pointer;min-height:40px;font-family:inherit;font-weight:500}
+.tab.active{background:#1a56db;color:#fff;border-color:#1a56db}
+.done-card{text-align:center;padding:1.5rem 1rem}
+.done-num{font-size:48px;font-weight:700;color:#16a34a}
+.done-lbl{font-size:14px;color:#666;margin-top:4px}
+.done-msg{font-size:15px;color:#374151;margin:1rem 0;line-height:1.5}
+optgroup{font-size:12px;color:#888}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div>
+      <div class="hdr-title">WiSo Prüfungsvorbereitung</div>
+      <div class="hdr-sub">Winter 2025/26 · Fachkraft für Lagerlogistik · KS-bb Böblingen</div>
+    </div>
+    <span class="badge" id="sbadge">0 Pkt.</span>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-lbl">
+      <span id="prog-txt">0 von 16 Themen erledigt</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progfill" style="width:0%"></div></div>
+  </div>
+
+  <div class="sel-wrap">
+    <select id="topicsel" onchange="onSel(this.value)">
+      <option value="">── Thema auswählen ──</option>
+      <optgroup label="📋 Aufgabe 1 – Prüfung Winter 2025/26">
+        <option value="p11">1.1 – Duales Ausbildungssystem</option>
+        <option value="p12">1.2 – E-Mail: Kündigung (Herr Späth)</option>
+        <option value="p13">1.3 – Lärm / Gesundheitsschutz</option>
+        <option value="p14">1.4 – Tarifvertrag vs. Betriebsvereinbarung</option>
+      </optgroup>
+      <optgroup label="📚 Aufgabe 1 – Arbeitsheft (vertieft)">
+        <option value="ab11">Duales System (vertieft)</option>
+        <option value="ab12">Kündigung BBiG (vertieft)</option>
+        <option value="ab13">Gesundheitsschutz (vertieft)</option>
+        <option value="ab14">Tarifvertrag &amp; Streik (vertieft)</option>
+      </optgroup>
+      <optgroup label="📋 Aufgabe 2 – Prüfung Winter 2025/26">
+        <option value="p21">2.1 – Konjunkturanalyse (Grafiken)</option>
+        <option value="p22">2.2 – Konjunktur &amp; WiJo GmbH</option>
+        <option value="p231">2.3.1 – Preis-Mengen-Diagramm</option>
+        <option value="p232">2.3.2 – Marktkonform?</option>
+        <option value="p24">2.4 – Wirtschaftspolitische Ziele</option>
+      </optgroup>
+      <optgroup label="📚 Aufgabe 2 – Arbeitsheft (vertieft)">
+        <option value="ab21">Konjunkturphasen (vertieft)</option>
+        <option value="ab22">Preis-Mengen-Diagramm (vertieft)</option>
+        <option value="ab23">Magisches Viereck (vertieft)</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <div id="qpanel" class="panel" style="display:none">
+    <div class="ptitle">Wissenscheck – Multiple Choice</div>
+    <div id="qarea"></div>
+  </div>
+
+  <div id="fpanel" class="panel" style="display:none">
+    <div class="ptitle" id="fptitle">Prüfungsaufgabe</div>
+    <div id="farea"></div>
+  </div>
+
+  <div id="rpanel" class="panel" style="display:none">
+    <div class="ptitle">Nachschlagewerk</div>
+    <div class="tabr" id="rtabs"></div>
+    <div class="rfbox" id="rcontent"></div>
+  </div>
+
+  <div id="donepanel" class="panel" style="display:none">
+    <div class="done-card">
+      <div class="done-num" id="done-pts"></div>
+      <div class="done-lbl">von <span id="done-max"></span> möglichen Punkten</div>
+      <div class="done-msg">Alle Themen abgeschlossen! 🎉<br>Viel Erfolg bei der Prüfung!</div>
+      <button class="btn grn" onclick="restart()">Nochmal von vorne starten</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const T={
+p11:{lbl:'1.1 – Duales System',pr:true,
+qs:[
+{q:'Wer ist für die Lehrpläne der Berufsschule im dualen System zuständig?',o:['Der Ausbildungsbetrieb','Die IHK','Das jeweilige Bundesland','Der Bund'],c:2,e:'Die Berufsschule fällt in die Zuständigkeit der Bundesländer. Der Bund regelt über die Ausbildungsordnung die betriebliche Seite.'},
+{q:'Was erhalten Auszubildende, das Uni-Studenten nicht bekommen?',o:['Bafög','Ausbildungsvergütung','Stipendium','Studienkredit'],c:1,e:'Auszubildende erhalten eine Ausbildungsvergütung – sie verdienen bereits während der Ausbildung eigenes Geld.'}
+],
+fq:'Aufgabe 1.1 (Prüfung Winter 2025/26 · 4 Punkte)\n\nSie sind Azubi bei der WiJo GmbH in der Personalabteilung. Frau Schrade möchte für eine Schulveranstaltung eine Präsentation erstellen.\n\n– Beschreiben Sie das System der dualen Berufsausbildung.\n– Nennen Sie 2 Vorteile einer dualen Berufsausbildung im Vergleich zum Vollzeitstudium aus Sicht der Auszubildenden.',
+ma:'Das duale System kombiniert zwei Lernorte:\n\nBetrieb (3–4 Tage/Woche): praktische Ausbildung, Kosten trägt der Betrieb inkl. Ausbildungsvergütung, zuständig: Bund (Ausbildungsordnung).\n\nBerufsschule (1–2 Tage/Woche): Fachtheorie + Allgemeinbildung, Kosten trägt der Staat, zuständig: Bundesland (Lehrpläne).\n\nVorteile (2 aus folgenden):\n• Man verdient bereits eigenes Geld (Ausbildungsvergütung)\n• Starker Praxisbezug → gute Chancen am Arbeitsmarkt\n• Gute Übernahmechancen nach der Ausbildung\n• Reibungsloser Übergang von der Schule ins Berufsleben',
+ref:'<h4>Lernort Betrieb</h4><p>3–4 Tage/Woche. Praktische Ausbildung. Kosten: Betrieb (inkl. Vergütung). Zuständig: Bund (Ausbildungsordnung).</p><h4>Lernort Berufsschule</h4><p>1–2 Tage/Woche. Theorie + Allgemeinbildung. Kosten: Staat. Zuständig: Bundesland (Lehrpläne).</p><h4>IHK-Aufgaben</h4><p>Überwacht Ausbildung, prüft Betriebe/Ausbilder, registriert Verträge, führt Prüfungen durch, Schlichtung.</p><h4>Vorteile</h4><p>Vergütung, Praxisbezug, Übernahmechancen, reibungsloser Übergang, bundesweite Vergleichbarkeit.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (4 Punkte)</h4><p>Duales System: Betrieb (praktisch, 3–4 Tage) + Berufsschule (theoretisch, 1–2 Tage). Kosten: Betrieb und Staat. 2 Vorteile: z.B. Vergütung, Praxisbezug, Übernahmechancen.</p>'},
+
+p12:{lbl:'1.2 – E-Mail: Kündigung',pr:true,
+qs:[
+{q:'Florian Späth ist im 2. Lehrjahr, kam gestern erstmals zu spät. Was gilt nach § 22 BBiG?',o:['Sofortige fristlose Kündigung möglich','Kündigung nach Probezeit nur aus wichtigem Grund – einmaliges Zuspätkommen reicht nicht','Kündigung mit 4 Wochen Frist möglich','Kündigung ist generell nicht möglich'],c:1,e:'§ 22 (2) Nr. 1 BBiG: Nach der Probezeit nur aus wichtigem Grund. Einmaliges Zuspätkommen – erst recht wegen äußerer Umstände – ist kein wichtiger Grund.'},
+{q:'Was ist der empfohlene nächste Schritt in der E-Mail-Antwort?',o:['Sofortige Abmahnung aussprechen','Klärendes Gespräch + künftig frühzeitig Bescheid geben','Nichts unternehmen','Kündigung durch den Azubi einleiten'],c:1,e:'Klärendes Gespräch ist der richtige erste Schritt. Bei absehbarem Zuspätkommen frühzeitig Bescheid geben. Bei Wiederholung aus eigenem Verschulden: Abmahnung möglich.'}
+],
+fq:'Aufgabe 1.2 (Prüfung Winter 2025/26 · 4 Punkte)\n\nHerr Späth (2. Lehrjahr, seit letzter Woche im Lager) kam gestern erstmals zu spät. Lagerleiter Schröder droht mit Rausschmiss.\n\nVerfassen Sie eine Antwort-E-Mail an Herrn Späth:\n– Erklären Sie die Rechtslage (§ 22 BBiG)\n– Formulieren Sie einen Lösungsvorschlag',
+ma:'Sehr geehrter Herr Späth,\n\nzunächst möchte ich Sie darauf hinweisen, wie wichtig Pünktlichkeit am Arbeitsplatz ist.\n\nIch kann Sie jedoch beruhigen: Eine Kündigung nach der Probezeit kann nach § 22 (2) Nr. 1 BBiG nur wegen eines wichtigen Grundes erfolgen. Einmaliges Zuspätkommen stellt in der Regel keinen wichtigen Grund dar.\n\nBitte geben Sie künftig frühzeitig Bescheid, wenn ein Zuspätkommen absehbar ist – z.B. bei einem Zugausfall. Sollten Sie öfter aus eigenem Verschulden zu spät kommen, kann eine Abmahnung erfolgen.\n\nIch empfehle Ihnen, zunächst ein klärendes Gespräch mit Herrn Schröder zu suchen.\n\nMit freundlichen Grüßen\n[Ihr Name], Personalabteilung',
+ref:'<h4>§ 22 BBiG – Kündigung</h4><p>Probezeit (Abs. 1): fristlos, ohne Grund, schriftlich. Nach Probezeit: nur wichtiger Grund ohne Frist (Nr. 1). Immer schriftlich (Abs. 3). Abs. 4: Kündigung unwirksam wenn Grund >2 Wochen bekannt.</p><h4>Wichtiger Grund</h4><p>Einmaliges Zuspätkommen (erst recht wegen Zugausfall) = kein wichtiger Grund. Vor fristloser Kündigung ist i.d.R. eine Abmahnung erforderlich.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (4 Punkte)</h4><p>§ 22 Abs. 2 Nr. 1: wichtiger Grund nötig. Einmaliges Zuspätkommen reicht nicht. Verhaltensvorgabe (Bescheid geben) + klärendes Gespräch. E-Mail-Form beachten.</p>'},
+
+p13:{lbl:'1.3 – Lärm / Gesundheitsschutz',pr:true,
+qs:[
+{q:'Frau Geiß gestaltet Werbekampagnen kreativ. Gemessener Lärmpegel: 65 dB. Welche ASR-Kategorie gilt?',o:['Kategorie III (Routinetätigkeiten)','Kategorie II (mittlere Konzentration)','Kategorie I (kreativ/hohe Konzentration)','Keine Kategorie für Büros'],c:2,e:'Kreative Gestaltung = schöpferisches Denken, kreative Entfaltung von Gedankenabläufen → Tätigkeitskategorie I laut ASR A3.7.'},
+{q:'Welcher maximale Beurteilungspegel gilt für Tätigkeitskategorie I?',o:['70 dB','65 dB','55 dB','45 dB'],c:2,e:'ASR A3.7 § 5.1 Abs. 1: Für Kategorie I max. 55 dB. Bei 65 dB: deutliche Überschreitung → Beschwerde berechtigt.'}
+],
+fq:'Aufgabe 1.3 (Prüfung Winter 2025/26 · 4 Punkte)\n\nYvonne Geiß (Marketing) beklagt sich über 65 dB Lärm aus der angrenzenden Lagerhalle. Ihr Team gestaltet kreativ neue Werbekampagnen.\n\n– Prüfen Sie: Ist die Beschwerde berechtigt? (Begründung mit ASR A3.7)\n– Formulieren Sie 2 Maßnahmen zur Abhilfe.',
+ma:'Die Beschwerde ist berechtigt.\n\nDie kreative Gestaltung von Werbekampagnen erfordert schöpferisches Denken und kreative Entfaltung von Gedankenabläufen → Tätigkeitskategorie I (ASR A3.7).\n\nNach § 5.1 Abs. 1 ASR A3.7 darf der Beurteilungspegel für Kategorie I 55 dB nicht überschreiten. Mit 65 dB ist dieser Wert deutlich überschritten.\n\nMaßnahmen (2 aus):\n1. Schallschutzwände oder Schallschutzfenster anbringen\n2. Marketingabteilung in Räume verlegen, die weiter von der Lagerhalle entfernt sind\n3. Schallabsorbierende Materialien (Decken, Trennwände) installieren',
+ref:'<h4>ASR A3.7 – Tätigkeitskategorien</h4><p>Kat. I (kreativ/hohe Konzentration): max. 55 dB.<br>Kat. II (mittlere Konzentration): max. 70 dB.<br>Kat. III (geringe Konzentration): so niedrig wie möglich.</p><h4>Mögliche Maßnahmen</h4><p>Schallschutzwände/-fenster, Raumverlegung, schallabsorbierende Materialien, Ruhezonen einrichten.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (4 Punkte)</h4><p>Berechtigt: kreativ = Kat. I, max. 55 dB (ASR A3.7 § 5.1 Abs. 1) – 65 dB deutlich überschritten. 2 Maßnahmen je 1 Punkt.</p>'},
+
+p14:{lbl:'1.4 – TV vs. Betriebsvereinbarung',pr:true,
+qs:[
+{q:'Was unterscheidet Tarifvertrag und Betriebsvereinbarung grundlegend?',o:['Beide haben identische Inhalte','TV: überbetrieblich (Branche/Region); BV: nur 1 Betrieb','TV gilt nur für Gewerkschaftsmitglieder','BV wird vom Staat vorgegeben'],c:1,e:'Tarifvertrag: zwischen Gewerkschaft und Arbeitgeberverband, überbetrieblich. Betriebsvereinbarung: zwischen Arbeitgeber und Betriebsrat, gilt nur für einen Betrieb.'},
+{q:'Was bedeutet Unabdingbarkeit?',o:['TV können nicht gekündigt werden','BV dürfen Mindeststandards aus TV nicht unterschreiten','Alle AN müssen Gewerkschaftsmitglieder sein','Staat muss TV zustimmen'],c:1,e:'Unabdingbarkeit: In TV festgelegte Mindeststandards dürfen durch BV nicht unterschritten werden. Günstigere Regelungen für AN sind möglich (Günstigkeitsprinzip).'}
+],
+fq:'Aufgabe 1.4 (Prüfung Winter 2025/26 · 3 Punkte)\n\nIhr Azubikollege Marius meint, Tarifvertrag und Betriebsvereinbarung enthalten dasselbe.\n\n– Beschreiben Sie 2 Unterschiede zwischen Tarifvertrag und Betriebsvereinbarung.\n– Erklären Sie den Begriff der Unabdingbarkeit.',
+ma:'Unterschied 1 – Parteien/Ebene:\nTV wird zwischen Gewerkschaft und Arbeitgeberverband auf überbetrieblicher Ebene abgeschlossen (Branche/Region). BV wird direkt zwischen Arbeitgeber und Betriebsrat eines Unternehmens abgeschlossen und gilt nur für diesen Betrieb.\n\nUnterschied 2 – Inhalte:\nTV enthält umfassende Regelungen zu Löhnen, Arbeitszeiten und Urlaub. BV enthält betriebliche Regelungen, z.B. Arbeitszeitmodelle oder besondere Vergütungen.\n\nUnabdingbarkeit:\nIn TV festgelegte Mindeststandards dürfen durch BV nicht unterschritten werden. Günstigere Regelungen für AN sind möglich (Günstigkeitsprinzip).',
+ref:'<h4>Tarifvertrag</h4><p>Gewerkschaft + Arbeitgeberverband, überbetrieblich (Branche/Region). Inhalte: Lohn, Arbeitszeit, Urlaub.</p><h4>Betriebsvereinbarung</h4><p>Arbeitgeber + Betriebsrat, nur 1 Betrieb. Inhalte: betriebliche Regelungen (z.B. Arbeitszeitmodelle).</p><h4>Unabdingbarkeit</h4><p>TV-Mindeststandards nicht unterschreitbar. Günstigkeitsprinzip: günstigere Regelungen für AN erlaubt.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (3 Punkte)</h4><p>2 Unterschiede: Parteien/Ebene + Inhalte. Unabdingbarkeit: Mindeststandards nicht unterschreitbar, Günstigkeitsprinzip.</p>'},
+
+ab11:{lbl:'Duales System (vertieft)',pr:false,
+qs:[
+{q:'Welche Aufgabe hat die IHK NICHT?',o:['Ausbildungsverträge registrieren','Prüfungen durchführen','Lehrpläne der Berufsschule erstellen','Betriebe auf Eignung prüfen'],c:2,e:'Lehrpläne werden von den Bundesländern erstellt. Die IHK überwacht Ausbildung, registriert Verträge und führt Prüfungen durch.'},
+{q:'Wer trägt die Kosten für die Berufsschule?',o:['Der Ausbildungsbetrieb','Die IHK','Der Staat','Der Azubi selbst'],c:2,e:'Der Staat übernimmt die Kosten der Berufsschule (Lehrpersonal, Unterrichtsmaterial). Der Betrieb übernimmt die Kosten der praktischen Ausbildung inkl. Vergütung.'},
+{q:'Was ist ein typischer Vorteil der dualen Ausbildung?',o:['Höheres Einstiegsgehalt garantiert','Ausbildungsvergütung während der Ausbildung','Längere Ausbildungsdauer als Studium','Kein Abschluss erforderlich'],c:1,e:'Auszubildende erhalten eine Ausbildungsvergütung. Weitere Vorteile: Praxisbezug, Übernahmechancen, reibungsloser Übergang ins Berufsleben.'}
+],
+fq:'Erklären Sie das duale System vollständig:\n– Beide Lernorte mit Aufgaben, Kostenträger und Zuständigkeit\n– Rolle der IHK\n– Mindestens 3 Vorteile aus Sicht der Auszubildenden',
+ma:'Lernort Betrieb: 3–4 Tage/Woche (oder Block), praktische Ausbildung, Kosten: Betrieb inkl. Vergütung, zuständig: Bund (Ausbildungsordnung).\n\nLernort Berufsschule: 1–2 Tage/Woche (oder Block), Fachtheorie + Allgemeinbildung, Kosten: Staat, zuständig: Bundesland (Lehrpläne).\n\nIHK: überwacht Ausbildung, prüft Betriebe/Ausbilder, registriert Verträge, führt Prüfungen durch, Schlichtung bei Problemen.\n\nVorteile:\n• Ausbildungsvergütung (eigenes Geld)\n• Starker Praxisbezug → gute Arbeitsmarktchancen\n• Gute Übernahmechancen\n• Reibungsloser Übergang Schule–Beruf\n• Bundesweite Vergleichbarkeit\n• Grundlage für Weiterqualifizierung',
+ref:'<h4>Lernort Betrieb</h4><p>3–4 Tage/Woche. Praktisch. Kosten: Betrieb. Bund zuständig.</p><h4>Lernort Berufsschule</h4><p>1–2 Tage/Woche. Theorie. Kosten: Staat. Bundesland zuständig.</p><h4>IHK</h4><p>Überwacht, registriert Verträge, prüft Betriebe/Ausbilder, führt Prüfungen durch, Schlichtung.</p>'},
+
+ab12:{lbl:'Kündigung BBiG (vertieft)',pr:false,
+qs:[
+{q:'Azubi Paul stiehlt ein Mikrofon. Kündigung erfolgt 3 Wochen nach Bekanntwerden. Was gilt?',o:['Wirksam – Diebstahl = wichtiger Grund','Unwirksam – 2-Wochen-Frist (§ 22 Abs. 4) überschritten','Wirksam – Wert des Gegenstands spielt keine Rolle','Unwirksam – kein wichtiger Grund'],c:1,e:'§ 22 Abs. 4 BBiG: Kündigung unwirksam, wenn Grund dem Berechtigten länger als 2 Wochen bekannt war. 3 Wochen → unwirksam.'},
+{q:'Mit welcher Frist kann ein Azubi nach der Probezeit bei Berufswechsel kündigen?',o:['Sofort fristlos','4 Wochen, schriftlich, mit Kündigungsgrund','3 Monate','Kündigung durch Azubi nicht möglich'],c:1,e:'§ 22 Abs. 2 Nr. 2 BBiG: Bei Berufswechsel 4 Wochen Frist, schriftlich, Kündigungsgrund angeben.'},
+{q:'Was entsteht, wenn ein Azubi nach bestandener Prüfung ohne Vereinbarung weiterbeschäftigt wird?',o:['Befristetes Arbeitsverhältnis','Unbefristetes Arbeitsverhältnis (§ 24 BBiG)','Verlängerung des Ausbildungsvertrags','Nichts – Vertrag läuft noch'],c:1,e:'§ 24 BBiG: Weiterbeschäftigung ohne Vereinbarung → automatisch unbefristetes Arbeitsverhältnis.'}
+],
+fq:'Erläutern Sie die Kündigungsregelungen im Ausbildungsverhältnis nach BBiG:\n– Während der Probezeit\n– Nach der Probezeit (Arbeitgeber UND Azubi)\n– Formvorschriften\n– Wann ist eine außerordentliche Kündigung unwirksam?',
+ma:'Probezeit (§ 22 Abs. 1):\nKündigung jederzeit, ohne Frist, ohne Grund – von beiden Seiten möglich.\n\nForm (§ 22 Abs. 3):\nImmer schriftlich, keine elektronische Form.\n\nNach Probezeit – Arbeitgeber:\nNur aus wichtigem Grund, ohne Frist (§ 22 Abs. 2 Nr. 1). Schriftlich mit Kündigungsgrund.\n\nNach Probezeit – Azubi:\nBei Berufswechsel/-aufgabe mit 4 Wochen Frist, schriftlich, Grund angeben (§ 22 Abs. 2 Nr. 2).\n\nUnwirksamkeit (§ 22 Abs. 4):\nAußerordentliche Kündigung ist unwirksam, wenn Grund dem Berechtigten länger als 2 Wochen bekannt war.\n\n§ 24 BBiG:\nWeiterbeschäftigung ohne Vereinbarung → unbefristetes Arbeitsverhältnis.',
+ref:'<h4>§ 22 BBiG</h4><p>Probezeit: fristlos, ohne Grund, schriftlich. Nach Probezeit AG: wichtiger Grund. Azubi: Berufswechsel 4 Wochen. Abs. 4: >2 Wochen → unwirksam.</p><h4>§ 21/§ 24</h4><p>Bestandene Prüfung = Ende Ausbildung. Weiterbeschäftigung ohne Vereinbarung = unbefristetes AV.</p>'},
+
+ab13:{lbl:'Gesundheitsschutz (vertieft)',pr:false,
+qs:[
+{q:'Was schreibt BildscharbV § 5 vor?',o:['Mind. 30 Min. Pause je 4 Std.','Bildschirmarbeit regelmäßig durch Pausen/andere Tätigkeiten unterbrechen','Max. 6 Std. Bildschirmarbeit täglich','Arbeitgeber muss Bildschirmbrillen stellen'],c:1,e:'§ 5 BildscharbV: Arbeitgeber organisiert Tätigkeit so, dass Bildschirmarbeit regelmäßig durch andere Tätigkeiten oder Pausen unterbrochen wird.'},
+{q:'Was regelt § 3.7 ArbStättV zum Lärm?',o:['Klimaanlagen sind Pflicht','Schalldruckpegel so niedrig wie möglich – keine Gesundheitsbeeinträchtigungen','Fenster müssen immer offen sein','Max. 70 dB in allen Büros'],c:1,e:'§ 3.7 ArbStättV: Schalldruckpegel so niedrig wie möglich. Für kreative Tätigkeiten (Kat. I per ASR A3.7): max. 55 dB.'},
+{q:'Welcher maximale Lärmpegel gilt für kreative Tätigkeiten (ASR A3.7 Kat. I)?',o:['70 dB','65 dB','55 dB','45 dB'],c:2,e:'Tätigkeitskategorie I (schöpferisches Denken, kreativ): max. 55 dB Beurteilungspegel (ASR A3.7 § 5.1 Abs. 1).'}
+],
+fq:'Im Büro klagen Mitarbeitende über 65 dB Lärm (kreative Tätigkeit) und Rückenbeschwerden durch Bildschirmarbeit.\n\nNennen Sie zwei konkrete Maßnahmen und begründen Sie diese mit der jeweiligen Rechtsgrundlage.',
+ma:'Maßnahme 1: Schallschutzmaßnahmen\n(z.B. Schallschutzwände, -fenster, absorbierende Decken)\nRechtsgrundlage: § 3.7 ArbStättV (Schalldruckpegel so niedrig wie möglich); ASR A3.7 § 5.1 Abs. 1: Bei Kat. I max. 55 dB – bei 65 dB Handlungspflicht.\n\nMaßnahme 2: Ergonomische Arbeitsplätze + Bildschirmpausen\nRechtsgrundlage: BildscharbV § 3 (Arbeitgeber muss Gesundheitsgefährdungen ermitteln und beurteilen), § 5 (Bildschirmarbeit regelmäßig durch andere Tätigkeiten oder Pausen unterbrechen).',
+ref:'<h4>ASR A3.7 / § 3.7 ArbStättV</h4><p>Schalldruckpegel so niedrig wie möglich. Kat. I (kreativ): max. 55 dB. Bei Überschreitung: Handlungspflicht.</p><h4>BildscharbV</h4><p>§ 3: Gefährdungsbeurteilung (Sehen, Körper, Psyche). § 5: Bildschirmarbeit durch Pausen/andere Tätigkeiten unterbrechen.</p>'},
+
+ab14:{lbl:'Tarifvertrag & Streik (vertieft)',pr:false,
+qs:[
+{q:'Was ist ein Manteltarifvertrag?',o:['Regelt Löhne, Laufzeit 1–2 Jahre','Grundlegende Arbeitsbedingungen (Zeiten/Urlaub), Laufzeit 3–5 Jahre','Gilt für einen einzelnen Betrieb','Regelt Eingruppierung und Arbeitsbewertung'],c:1,e:'Manteltarifvertrag: Arbeitszeiten, Urlaubsansprüche, Kündigungsfristen, Laufzeit 3–5 Jahre. Lohntarifvertrag: Vergütung, Laufzeit 1–2 Jahre.'},
+{q:'Welche Streikart ist ohne Urabstimmung und während Verhandlungen möglich?',o:['Generalstreik','Flächenstreik','Warnstreik','Wilder Streik'],c:2,e:'Warnstreik: kurzfristig (1–2 Std.), ohne Urabstimmung, auch während laufender Verhandlungen. Zeigt Ernsthaftigkeit der Forderungen.'},
+{q:'Was riskieren Arbeitnehmer beim wilden Streik?',o:['Nur eine Abmahnung','Fristlose Kündigung – kein rechtlicher Schutz ohne Gewerkschaft','Verlust des Streikgelds','Nur Schadensersatz'],c:1,e:'Wilder Streik: ohne Gewerkschaft, kein Rechtsschutz. Arbeitgeber können fristlos entlassen.'}
+],
+fq:'Erklären Sie den Unterschied zwischen marktkonformen und marktkonträren Staatseingriffen.\n\nNennen Sie je ein konkretes Beispiel und beschreiben Sie, was im Preis-Mengen-Diagramm passiert.',
+ma:'Marktkonforme Staatseingriffe:\nPreismechanismus bleibt intakt (indirekte Beeinflussung). Beispiel: Kaufprämie für E-Autos → Nachfrage steigt → Nachfragekurve verschiebt sich nach rechts → neues Gleichgewicht bei höherem Preis und höherer Menge.\n\nMarktkonträre Staatseingriffe:\nPreismechanismus wird außer Kraft gesetzt. Beispiel: Mietpreisdeckel (Höchstpreis unter GG-Preis) → mehr Nachfrage, weniger Angebot → Nachfrageüberschuss. Keine Kurvenverschiebung, kein Gleichgewicht über Preismechanismus.',
+ref:'<h4>Marktkonform</h4><p>Preismechanismus bleibt intakt. Kurvenverschiebung, neues GG. Beispiele: Subventionen, Prämien, Steuern, Staatsaufträge.</p><h4>Marktkonträr</h4><p>Preismechanismus außer Kraft. Höchstpreis → Nachfrageüberschuss. Mindestpreis → Angebotsüberschuss. Keine Kurvenverschiebung.</p>'},
+
+p21:{lbl:'2.1 – Konjunkturanalyse',pr:true,
+qs:[
+{q:'Der ifo-Index sinkt von Mai bis Dez. 2024 überwiegend. Was zeigt das?',o:['Wirtschaftliche Verbesserung','Verschlechterung des Geschäftsklimas / Abschwung','Stabiles wirtschaftliches Umfeld','Keine Aussagekraft des Index'],c:1,e:'Sinkender ifo-Index = pessimistischere Unternehmenserwartungen → Indikator für Abschwung oder Rezession.'},
+{q:'In welcher Konjunkturphase sinkt das reale BIP in mind. 2 aufeinanderfolgenden Quartalen?',o:['Boom','Abschwung','Rezession','Aufschwung'],c:2,e:'Rezession: reales BIP sinkt in mind. 2 aufeinanderfolgenden Quartalen. Unterdurchschnittliche Auslastung, hohe Arbeitslosigkeit, Deflationsgefahr.'}
+],
+fq:'Aufgabe 2.1 (Prüfung Winter 2025/26 · 4 Punkte)\n\nAnlage 4 zeigt zwei Grafiken:\n– ifo-Geschäftsklimaindex 2024: Jan 85,8 → Apr 89,0 → Aug 85,4 → Dez 84,7\n– Auftragseingang Industrie 2024: Jan 85,3 → Jun 89,1 → Sep 90,4 → Nov 84,2\n\nAnalysieren Sie mithilfe beider Grafiken die wirtschaftliche Entwicklung in Deutschland im Jahr 2024.',
+ma:'ifo-Geschäftsklimaindex:\nZu Jahresbeginn rückläufig, Erholung bis April (89,0), danach überwiegend sinkend bis 84,7 im Dezember. Grundsätzliche Verschlechterung des Geschäftsklimas 2024 → deutet auf wirtschaftliche Abschwächung hin.\n\nAuftragseingang in der Industrie:\nZu Jahresbeginn schwach, kurze Erholung Mai–September (max. 90,4), danach starker Rückgang auf 84,2 im November. Bestätigt Verschlechterung der wirtschaftlichen Lage.\n\nGesamtbewertung:\nBeide Indikatoren zeigen eine Verschlechterung der wirtschaftlichen Situation in Deutschland 2024. Die Wirtschaft befindet sich im Abschwung, möglicherweise an der Schwelle zur Rezession.',
+ref:'<h4>Konjunkturindikatoren</h4><p>Aufschwung: ifo steigend, Aufträge steigen, AL sinkt.<br>Boom: ifo hoch/optimistisch, Aufträge hoch.<br>Abschwung: ifo sinkend/pessimistisch, Aufträge rückläufig, AL steigt.<br>Rezession: ifo niedrig, BIP negativ, AL hoch.</p><h4>ifo-Index</h4><p>Misst Unternehmenserwartungen (Stimmung in Chefetagen). Frühindikator für konjunkturelle Entwicklung.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (4 Punkte)</h4><p>ifo: grundsätzlich rückläufig → Verschlechterung. Auftragseingang: rückläufig mit kurzen Erholungen → Verschlechterung. Beide zeigen Abschwung/Rezessionsgefahr.</p>'},
+
+p22:{lbl:'2.2 – Konjunktur & WiJo GmbH',pr:true,
+qs:[
+{q:'Wie wirkt sich ein Abschwung typischerweise auf einen Batteriehersteller aus?',o:['Mehr Aufträge, da E-Autos in Krisen beliebter werden','Weniger Aufträge → sinkende Umsätze → mögliche Kurzarbeit/Entlassungen','Keine Auswirkungen, da Elektromobilität wächst','Mehr staatliche Förderung in Krisen'],c:1,e:'Abschwung → sinkende Auftragseingänge → sinkende Umsätze → Kostensenkung (Kurzarbeit, Entlassungen, keine Übernahme von Azubis).'},
+{q:'Was ist eine direkte Folge sinkender Umsätze für Auszubildende?',o:['Höhere Ausbildungsvergütung','Mehr Übernahmechancen','Geringere Übernahmechancen oder nur befristete Stellen','Keine Auswirkungen auf Azubis'],c:2,e:'Sinkende Gewinne → Kostendruck → Unternehmen übernehmen Azubis möglicherweise nicht oder bieten nur befristete Anstellungen.'}
+],
+fq:'Aufgabe 2.2 (Prüfung Winter 2025/26 · 2 Punkte)\n\nBegründen Sie einen Zusammenhang zwischen der konjunkturellen Entwicklung (aus Aufgabe 2.1) und Ihrer beruflichen Zukunft bei der WiJo GmbH (Batterien für Elektrofahrzeuge).',
+ma:'Sinkende Auftragseingänge führen bei der WiJo GmbH zu sinkenden Umsätzen und Gewinnen. Das Unternehmen ist gezwungen, Kosten zu senken → Kurzarbeit oder betriebsbedingte Kündigungen möglich.\n\nFür Auszubildende bedeutet dies: Sie werden möglicherweise nach der Ausbildung nicht übernommen oder erhalten nur eine befristete Anstellung.\n\nZusätzlich: Die schlechte Konjunktur kann die Nachfrage nach Elektrofahrzeugen reduzieren und damit die Aufträge für Batterien der WiJo GmbH sinken lassen.',
+ref:'<h4>Konjunktur & Betrieb</h4><p>Abschwung → weniger Aufträge → sinkende Umsätze → Kostendruck → Kurzarbeit/Entlassungen/keine Übernahme von Azubis.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (2 Punkte)</h4><p>Sinkende Aufträge → sinkende Umsätze → Kostendruck → Kurzarbeit/keine Übernahme. Bezug auf WiJo (Batteriehersteller, abhängig von E-Auto-Markt).</p>'},
+
+p231:{lbl:'2.3.1 – Preis-Mengen-Diagramm',pr:true,
+qs:[
+{q:'Staatliche Kaufprämie für E-Autos: Welche Kurve verschiebt sich in welche Richtung?',o:['Angebotskurve nach rechts','Nachfragekurve nach rechts','Angebotskurve nach links','Nachfragekurve nach links'],c:1,e:'Kaufprämie senkt effektiven Kaufpreis → mehr Nachfrage → Nachfragekurve nach rechts (N₀→N₁). GG-Preis steigt, GG-Menge steigt.'},
+{q:'Was entsteht beim alten Preis p₀ nach der Rechtsverschiebung der Nachfrage?',o:['Angebotsüberschuss','Gleichgewicht bleibt','Nachfrageüberschuss','Preissenkung automatisch'],c:2,e:'Beim alten Preis p₀ wird nun mehr nachgefragt als angeboten → Nachfrageüberschuss → Preis steigt → neues GG bei p₁ > p₀.'}
+],
+fq:'Aufgabe 2.3.1 (Prüfung Winter 2025/26 · 4 Punkte)\n\nUmweltschutzorganisationen fordern die Wiedereinführung einer staatlichen Kaufprämie für Elektroautos.\n\nStellen Sie die Wirkung dieser Kaufprämie für den Elektroautomarkt in einem Preis-Mengen-Diagramm dar.\n\nBeschreiben Sie vollständig:\n– Welche Kurve verschiebt sich, in welche Richtung\n– Welche Übergangssituation entsteht\n– Wie verändern sich Gleichgewichtspreis und -menge',
+ma:'Ausgangslage: Markt im Gleichgewicht GG₀ bei p₀/x₀. Angebotskurve (A) und Nachfragekurve (N) schneiden sich.\n\nWirkung der Kaufprämie:\nFür Nachfrager sinkt der effektive Kaufpreis → mehr E-Autos werden nachgefragt → Nachfragekurve verschiebt sich nach rechts (N₀ → N₁).\n\nÜbergangssituation:\nBeim alten Preis p₀ entsteht ein Nachfrageüberschuss (mehr nachgefragt als angeboten).\n\nNeues Gleichgewicht GG₁:\n– Gleichgewichtspreis p₁ steigt (p₁ > p₀)\n– Gleichgewichtsmenge x₁ steigt (x₁ > x₀)\n– GG₁ liegt rechts oben vom alten GG₀',
+ref:'<h4>Kaufprämie → Nachfrageseite</h4><p>N-Kurve nach rechts. Nachfrageüberschuss bei p₀. Neues GG: p₁ > p₀, x₁ > x₀.</p><h4>Subvention Hersteller → Angebotsseite</h4><p>A-Kurve nach rechts. Angebotsüberschuss bei p₀. Neues GG: p₁ &lt; p₀, x₁ > x₀.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (4 Punkte)</h4><p>N-Kurve nach rechts (N₀→N₁). Nachfrageüberschuss bei p₀ einzeichnen. Neues GG: p₁ > p₀, x₁ > x₀.</p>'},
+
+p232:{lbl:'2.3.2 – Marktkonform?',pr:true,
+qs:[
+{q:'Warum ist die Kaufprämie ein marktkonformer Staatseingriff?',o:['Der Staat setzt den Preis direkt fest','Preismechanismus bleibt erhalten – Markt findet neues GG selbst','Angebotskurve wird direkt beeinflusst','Keine Kurvenverschiebung findet statt'],c:1,e:'Marktkonform: Preismechanismus bleibt intakt. Kaufprämie beeinflusst Nachfrage indirekt → Markt findet selbstständig ein neues Gleichgewicht.'},
+{q:'Was wäre ein marktkonträrer Eingriff im E-Auto-Markt?',o:['Kaufprämie für Käufer','Subvention für Hersteller','Festsetzung eines Höchstpreises für E-Autos','Staatliche Werbekampagne für E-Autos'],c:2,e:'Höchstpreis: Staat legt Preis direkt fest, unterhalb des GG-Preises → Preismechanismus außer Kraft → marktkonträr.'}
+],
+fq:'Aufgabe 2.3.2 (Prüfung Winter 2025/26 · 2 Punkte)\n\nBegründen Sie, ob die staatliche Kaufprämie für Elektroautos ein marktkonformer oder marktkonträrer Staatseingriff ist.',
+ma:'Es handelt sich um einen marktkonformen Staatseingriff, da der Preismechanismus erhalten bleibt.\n\nDie Kaufprämie beeinflusst die Nachfrage indirekt: Durch die Prämie sinkt der effektive Kaufpreis für Nachfrager → mehr E-Autos werden nachgefragt → der Markt findet über den Preismechanismus (Zusammenspiel von Angebot und Nachfrage) selbstständig ein neues Gleichgewicht.\n\nDer Staat legt keinen Preis direkt fest. Der Preismechanismus wird nicht außer Kraft gesetzt.',
+ref:'<h4>Marktkonform vs. marktkonträr</h4><p>Marktkonform: Preismechanismus bleibt intakt. Kurvenverschiebung, neues GG über Markt. Beispiele: Subventionen, Kaufprämien, Steuern.<br>Marktkonträr: Preismechanismus außer Kraft. Höchst-/Mindestpreis. Keine Kurvenverschiebung.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (2 Punkte)</h4><p>Marktkonform: Preismechanismus bleibt erhalten. Indirekte Nachfragebeeinflussung. Markt findet neues GG selbst über Preismechanismus.</p>'},
+
+p24:{lbl:'2.4 – Wirtschaftspolitische Ziele',pr:true,
+qs:[
+{q:'Welches Ziel fördert die Kaufprämie durch mehr Produktion?',o:['Stabilität des Preisniveaus','Außenwirtschaftliches Gleichgewicht','Hoher Beschäftigungsstand','Stetiges Wirtschaftswachstum'],c:2,e:'Mehr Nachfrage → mehr Produktion → mehr Arbeitskräfte benötigt → Beschäftigung steigt → Ziel "Hoher Beschäftigungsstand" wird gefördert.'},
+{q:'Was fördert die Kaufprämie zusätzlich (wenn E-Autos umweltfreundlicher sind)?',o:['Außenwirtschaftliches Gleichgewicht','Stabilität des Preisniveaus','Erhalt einer lebenswerten Umwelt','Gerechte Einkommensverteilung'],c:2,e:'Mehr E-Autos statt Verbrenner → weniger CO₂-Emissionen → fördert das Ziel "Erhalt einer lebenswerten Umwelt" (Erweiterung des Magischen Vierecks).'}
+],
+fq:'Aufgabe 2.4 (Prüfung Winter 2025/26 · 3 Punkte)\n\nEin Schulungsteilnehmer wundert sich, warum die Kaufprämie nicht längst wieder eingeführt wurde. Sie würde die Beschäftigung in der Branche sichern und zum Umweltschutz beitragen.\n\nBegründen Sie, ob die Kaufprämie die gleichzeitige Erreichung dieser wirtschaftspolitischen Ziele fördert.',
+ma:'Die Kaufprämie kann beide wirtschaftspolitischen Ziele gleichzeitig fördern:\n\n1. Hoher Beschäftigungsstand:\nDie Kaufprämie sorgt für mehr Nachfrage nach E-Autos. Unternehmen (wie die WiJo GmbH) erhöhen die Produktion → mehr Arbeitskräfte werden benötigt → Beschäftigung steigt.\n\n2. Erhalt einer lebenswerten Umwelt:\nUnter der Voraussetzung, dass E-Autos umweltfreundlicher als Verbrenner sind (weniger CO₂-Ausstoß), fördert die Mehrproduktion von E-Autos das Ziel der lebenswerten Umwelt.\n\nErgebnis: Beide Ziele können gleichzeitig gefördert werden – kein Zielkonflikt in diesem Fall.',
+ref:'<h4>Magisches Viereck (Stabilitätsgesetz 1967)</h4><p>1. Hoher Beschäftigungsstand: Messgröße ALQ, Ziel 3–5%<br>2. Stabilität des Preisniveaus: Inflationsrate, Ziel ~2%<br>3. Außenwirtschaftliches Gleichgewicht: Außenbeitrag, Ziel 1,5–2% BIP<br>4. Stetiges Wirtschaftswachstum: BIP-Zuwachs, Ziel 2–3%/Jahr<br>Erweiterung: lebenswerte Umwelt, gerechte Einkommensverteilung</p><h4>Zielkonflikte</h4><p>Wachstum kann Inflation fördern. Beschäftigung kann Preise treiben. „Magisch" weil nicht alle Ziele gleichzeitig erreichbar.</p>',
+refp:'<h4>Lösungsvorschlag Prüfung (3 Punkte)</h4><p>Mehr Nachfrage → mehr Produktion → mehr Beschäftigung (Ziel 1). E-Autos umweltfreundlicher → lebenswerte Umwelt (Ziel 2). Beide gleichzeitig erreichbar, kein Zielkonflikt.</p>'},
+
+ab21:{lbl:'Konjunkturphasen (vertieft)',pr:false,
+qs:[
+{q:'In welcher Phase sind Lagerbestände leergeräumt und Überstunden normal?',o:['Rezession','Abschwung','Boom (Hochkonjunktur)','Aufschwung'],c:2,e:'Boom: überdurchschnittliche Auslastung, Lagerbestände leergeräumt, Produktionsengpässe, Überstunden, niedrige Arbeitslosigkeit, Inflation.'},
+{q:'Was beschreibt eine Rezession?',o:['BIP wächst mehr als 3% pro Jahr','BIP sinkt in mind. 2 aufeinanderfolgenden Quartalen','BIP stagniert, Preise stabil','BIP auf höchstem Niveau'],c:1,e:'Rezession: reales BIP sinkt in mind. 2 Quartalen. Unterdurchschnittliche Auslastung, hohe Arbeitslosigkeit, Deflationsgefahr, pessimistische Erwartungen.'},
+{q:'Was ist der ifo-Geschäftsklimaindex?',o:['Verbraucherpreisindex','Maßzahl für Industrieproduktion','Stimmungsindikator der deutschen Unternehmenserwartungen','BIP-Wachstumsrate des Vorjahres'],c:2,e:'ifo-Geschäftsklimaindex: Misst Stimmung in deutschen Chefetagen (Unternehmenserwartungen). Wichtiger Frühindikator für konjunkturelle Entwicklung.'}
+],
+fq:'Erklären Sie den Begriff Konjunktur und beschreiben Sie die vier Phasen des idealtypischen Konjunkturzyklus.\n\nNennen Sie dabei je zwei typische Indikatoren pro Phase.',
+ma:'Konjunktur: regelmäßige Auf- und Abwärtsbewegungen der gesamtwirtschaftlichen Leistung einer Volkswirtschaft, gemessen am realen BIP.\n\nAufschwung: BIP steigt stärker als zuvor, Produktion nimmt zu, Lagerbestände sinken, Arbeitslosigkeit sinkt, Preise leicht steigend, optimistische Erwartungen.\n\nBoom (Hochkonjunktur): BIP hoch (Wachstumsraten nehmen ab), Produktion auf Höchststand/Lager leergeräumt, Überstunden, niedrige Arbeitslosigkeit, Inflation, Zukunftserwartungen verschlechtern sich.\n\nAbschwung: BIP stagniert/sinkt, Produktion sinkend, Lagerbestände steigend, Arbeitslosigkeit steigt, Preise stabilisieren sich, pessimistische Erwartungen.\n\nRezession: BIP sinkt in mind. 2 Quartalen, Produktion niedrig, Lagerbestände überquellen, hohe Arbeitslosigkeit, Deflationsgefahr, sehr pessimistische Erwartungen.',
+ref:'<h4>4 Konjunkturphasen</h4><p>Aufschwung → Boom → Abschwung → Rezession → (Aufschwung...)</p><h4>Indikatoren je Phase</h4><p>ifo-Index: steigend / hoch / sinkend / niedrig<br>Arbeitslosigkeit: sinkend / niedrig / steigend / hoch<br>Lagerbestände: sinkend / leergeräumt / steigend / überquellend<br>Preise: leicht steigend / Inflation / stabilisierend / Deflationsgefahr</p>'},
+
+ab22:{lbl:'Preis-Mengen-Diagramm (vertieft)',pr:false,
+qs:[
+{q:'Nachfrage nach Weizen steigt (Vorratskauf). Was passiert?',o:['N-Kurve links, Preis sinkt','N-Kurve rechts, Preis steigt, Menge steigt','A-Kurve rechts, Preis sinkt','Keine Veränderung'],c:1,e:'N-Kurve nach rechts → Nachfrageüberschuss bei p₀ → Preis steigt → neues GG: p₁ > p₀, x₁ > x₀.'},
+{q:'Angebot an Weizen steigt (Rekordernte). Was passiert?',o:['A-Kurve links, Preis steigt','N-Kurve rechts, Menge steigt','A-Kurve rechts, Preis sinkt, Menge steigt','A-Kurve links, Menge sinkt'],c:2,e:'A-Kurve nach rechts → Angebotsüberschuss bei p₀ → Preis sinkt → neues GG: p₁ < p₀, x₁ > x₀.'},
+{q:'Höchstpreis liegt UNTER dem GG-Preis. Was entsteht?',o:['Angebotsüberschuss','Gleichgewicht bleibt erhalten','Nachfrageüberschuss','Kurve verschiebt sich nach links'],c:2,e:'Höchstpreis < GG-Preis: mehr nachgefragt als angeboten → Nachfrageüberschuss. Keine Kurvenverschiebung. Marktkonträr.'}
+],
+fq:'Erklären Sie die Wirkung eines staatlichen Mindestpreises (z.B. Mindestlohn) anhand eines Preis-Mengen-Diagramms:\n– Welche Kurven sind betroffen?\n– Welche Marktsituation entsteht?\n– Wen schützt der Staat?\n– Welche Nebenwirkungen entstehen?',
+ma:'Ein Mindestpreis liegt OBERHALB des Gleichgewichtspreises (p_M > p₀). Keine Kurvenverschiebung – die Kurven bleiben an ihrer Position. Der Mindestpreis wird als horizontale Linie ÜBER dem GG-Schnittpunkt eingezeichnet.\n\nMarktsituation beim Mindestpreis p_M:\nMehr Arbeitnehmer bieten Arbeit an (x_A > x₀), aber Unternehmen fragen weniger nach (x_N < x₀) → Angebotsüberschuss (x_A > x_N).\n\nSchutz: Anbieter (Arbeitnehmer) werden vor zu niedrigen Löhnen geschützt.\n\nNebenwirkungen:\n• Geringere Beschäftigungsnachfrage → Arbeitslosigkeit steigt\n• Höhere Staatsausgaben (Arbeitslosengeld)\n• Marktkonträr: Preismechanismus wird außer Kraft gesetzt',
+ref:'<h4>4 Anpassungsfälle</h4><p>N↑ (rechts): p↑, x↑ | A↑ (rechts): p↓, x↑<br>N↓ (links): p↓, x↓ | A↓ (links): p↑, x↓</p><h4>Marktkonträr</h4><p>Höchstpreis &lt; GG → Nachfrageüberschuss, Nachfrager geschützt.<br>Mindestpreis > GG → Angebotsüberschuss, Anbieter geschützt.<br>Keine Kurvenverschiebung.</p>'},
+
+ab23:{lbl:'Magisches Viereck (vertieft)',pr:false,
+qs:[
+{q:'Mit welcher Messgröße wird "Hoher Beschäftigungsstand" gemessen?',o:['Inflationsrate','Außenbeitragsquote','Arbeitslosenquote','Zuwachsrate des realen BIP'],c:2,e:'Hoher Beschäftigungsstand: Messgröße = Arbeitslosenquote. Zielwert: 3–5%. Vollbeschäftigung: max. 3%.'},
+{q:'Was bedeutet "magisch" beim Magischen Viereck?',o:['Alle Ziele gleichzeitig erreichbar','Zielkonflikte – nicht alle Ziele vollständig gleichzeitig erreichbar','Ziele gelten nur für Deutschland','Ziele werden täglich neu festgelegt'],c:1,e:'Magisch: Zielkonflikte machen es unmöglich, alle 4 Ziele gleichzeitig vollständig zu erreichen. Beispiel: Wachstum kann Inflation fördern.'},
+{q:'Welches Ziel gilt als erreicht bei BIP-Zuwachs von 2–3% jährlich?',o:['Hoher Beschäftigungsstand','Stabilität des Preisniveaus','Außenwirtschaftliches Gleichgewicht','Stetiges und angemessenes Wirtschaftswachstum'],c:3,e:'Stetiges und angemessenes Wirtschaftswachstum: Messgröße = Zuwachsrate des realen BIP. Zielwert: +2–3% pro Jahr.'}
+],
+fq:'Erklären Sie das Magische Viereck vollständig:\n– Alle vier Ziele mit Messgröße und Zielvorgabe\n– Warum heißt es "magisch"?\n– Nennen Sie ein Beispiel für einen Zielkonflikt.',
+ma:'Das Magische Viereck (Stabilitätsgesetz 1967, Oberziel: gesamtwirtschaftliches Gleichgewicht):\n\n1. Hoher Beschäftigungsstand\nMessgröße: Arbeitslosenquote | Ziel: 3–5%\n\n2. Stabilität des Preisniveaus\nMessgröße: Inflationsrate | Ziel: ca. 2%\n\n3. Außenwirtschaftliches Gleichgewicht\nMessgröße: Außenbeitragsquote | Ziel: 1,5–2% des BIPnom\n\n4. Stetiges und angemessenes Wirtschaftswachstum\nMessgröße: Zuwachsrate reales BIP | Ziel: +2–3%/Jahr\n\nErweiterung zum Sechseck: lebenswerte Umwelt, gerechte Einkommens-/Vermögensverteilung.\n\n"Magisch": Nicht alle Ziele gleichzeitig vollständig erreichbar – Zielkonflikte existieren.\n\nBeispiel Zielkonflikt: Starkes Wirtschaftswachstum (Ziel 4) → mehr Produktion → höhere Preise → Inflation steigt (Zielkonflikt mit Ziel 2 – Preisstabilität).',
+ref:'<h4>Magisches Viereck</h4><p>1. Beschäftigung: ALQ, 3–5%<br>2. Preisstabilität: Inflationsrate, ~2%<br>3. Außengleichgewicht: Außenbeitrag, 1,5–2% BIP<br>4. Wirtschaftswachstum: BIP-Zuwachs, 2–3%/Jahr<br>Erweiterung: Umwelt, Einkommensverteilung</p><h4>Zielkonflikte (Beispiele)</h4><p>Wachstum → Inflation | Beschäftigung → Inflation | Wachstum → Umweltbelastung</p>'}
+};
+
+const ALL=Object.keys(T);
+let state={cur:null,curId:null,mcs:0,mcp:0,done:new Set(),pts:0};
+
+function updProg(){
+  const n=state.done.size,tot=ALL.length,pct=Math.round(n/tot*100);
+  document.getElementById('progfill').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=n+' von '+tot+' Themen erledigt';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('sbadge').textContent=state.pts+' / '+(tot*4)+' Pkt.';
+  const sel=document.getElementById('topicsel');
+  Array.from(sel.options).forEach(o=>{
+    if(o.value&&state.done.has(o.value)&&!o.text.startsWith('✓')){o.text='✓ '+o.text;}
+  });
+  if(state.done.size===ALL.length){
+    document.getElementById('donepanel').style.display='block';
+    document.getElementById('done-pts').textContent=state.pts;
+    document.getElementById('done-max').textContent=ALL.length*4;
+  }
+}
+
+function onSel(id){
+  if(!id)return;
+  if(state.done.has(id)){alert('Dieses Thema hast du bereits abgeschlossen! ✓ Wähle ein anderes.');document.getElementById('topicsel').value='';return;}
+  const t=T[id];state.cur=t;state.curId=id;state.mcs=0;state.mcp=0;
+  document.getElementById('qpanel').style.display='block';
+  document.getElementById('fpanel').style.display='none';
+  document.getElementById('donepanel').style.display='none';
+  showRef(t);showQ();
+  setTimeout(()=>document.getElementById('qpanel').scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function showRef(t){
+  const rp=document.getElementById('rpanel');rp.style.display='block';
+  const tr=document.getElementById('rtabs'),rc=document.getElementById('rcontent');
+  if(t.refp){
+    tr.innerHTML='<button class="tab active" onclick="swT(0,this)">Arbeitsblatt</button><button class="tab" onclick="swT(1,this)">Prüfungslösung</button>';
+    rc._d=[t.ref,t.refp];
+  } else {
+    tr.innerHTML='<button class="tab active">Arbeitsblatt</button>';
+    rc._d=[t.ref];
+  }
+  rc.innerHTML=rc._d[0];
+}
+function swT(i,el){
+  document.querySelectorAll('#rtabs .tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('rcontent').innerHTML=document.getElementById('rcontent')._d[i];
+}
+
+function showQ(){
+  const t=state.cur,q=t.qs[state.mcs],tot=t.qs.length;
+  const pips=Array.from({length:tot},(_,i)=>`<div class="pip${i<state.mcs?' done':i===state.mcs?' active':''}"></div>`).join('');
+  document.getElementById('qarea').innerHTML=
+    (t.pr?'<span class="ptag">⭐ Prüfungsaufgabe Winter 2025/26</span>':'')+
+    `<div class="pips">${pips}</div>
+    <div class="qlbl">Frage ${state.mcs+1} von ${tot}</div>
+    <div class="qtxt">${q.q}</div>
+    <div id="mcopts"></div><div id="mcfb"></div>`;
+  q.o.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='mco';b.textContent=o;
+    b.onclick=()=>ansQ(i);document.getElementById('mcopts').appendChild(b);
+  });
+}
+
+function ansQ(idx){
+  const t=state.cur,q=t.qs[state.mcs];
+  document.querySelectorAll('.mco').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.c)b.classList.add('correct');
+    else if(i===idx&&idx!==q.c)b.classList.add('wrong');
+  });
+  const ok=idx===q.c;if(ok)state.mcp++;
+  document.getElementById('mcfb').innerHTML=`<div class="fb ${ok?'correct':'wrong'}">${ok?'✓ Richtig! ':'✗ Leider falsch. '}${q.e}</div>`;
+  setTimeout(()=>{state.mcs++;state.mcs<t.qs.length?showQ():showMCDone();},2400);
+}
+
+function showMCDone(){
+  const t=state.cur;
+  document.getElementById('qarea').innerHTML=
+    `<div style="text-align:center;padding:.5rem 0">
+    <div style="font-size:36px;font-weight:700;color:#16a34a">${state.mcp}<span style="font-size:18px;color:#666"> / ${t.qs.length}</span></div>
+    <div style="font-size:14px;color:#666;margin:.25rem 0 1rem">Fragen richtig beantwortet</div>
+    <button class="btn prim" onclick="showFree()">Weiter zur Prüfungsaufgabe →</button></div>`;
+}
+
+function showFree(){
+  const t=state.cur,fp=document.getElementById('fpanel');
+  fp.style.display='block';
+  document.getElementById('fptitle').textContent=t.pr?'Originalaufgabe aus der Prüfung':'Prüfungsnahe Aufgabe';
+  document.getElementById('farea').innerHTML=
+    (t.pr?'<span class="ptag">⭐ Original Winter 2025/26</span>':'')+
+    `<div class="qtxt">${t.fq}</div>
+    <textarea id="fin" placeholder="Schreibe hier deine Antwort..."></textarea>
+    <div class="btnr">
+      <button class="btn prim" id="bsol" onclick="togSol()">Musterlösung anzeigen</button>
+      <button class="btn" onclick="document.getElementById('rpanel').scrollIntoView({behavior:'smooth'})">Tipp ↓</button>
+    </div>
+    <div id="solbox" style="display:none" class="solbox"><span class="solbox-title">Musterlösung</span>${t.ma}</div>
+    <div id="selbst" style="display:none" class="selbst">
+      <div class="selbst-title">Wie gut war deine Antwort?</div>
+      <div class="selbst-opts">
+        <button class="selbst-btn" onclick="rateSelf(0)">😞 Nicht verstanden</button>
+        <button class="selbst-btn" onclick="rateSelf(1)">🤔 Teilweise richtig</button>
+        <button class="selbst-btn" onclick="rateSelf(2)">🙂 Größtenteils richtig</button>
+        <button class="selbst-btn" onclick="rateSelf(3)">😊 Vollständig richtig</button>
+      </div>
+    </div>`;
+  setTimeout(()=>fp.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function togSol(){
+  const box=document.getElementById('solbox'),sel=document.getElementById('selbst'),btn=document.getElementById('bsol');
+  if(box.style.display==='none'){
+    box.style.display='block';sel.style.display='block';
+    btn.textContent='Musterlösung ausblenden';
+  } else {
+    box.style.display='none';sel.style.display='none';
+    btn.textContent='Musterlösung anzeigen';
+  }
+}
+
+function rateSelf(score){
+  document.querySelectorAll('.selbst-btn').forEach((b,i)=>{
+    b.classList.remove('sel-0','sel-1','sel-2','sel-3');
+    if(i===score)b.classList.add('sel-'+i);
+    b.disabled=true;
+  });
+  const pts=state.mcp+score;
+  if(!state.done.has(state.curId)){
+    state.pts+=Math.min(pts,4);
+    state.done.add(state.curId);
+    updProg();
+  }
+  setTimeout(()=>{
+    document.getElementById('selbst').innerHTML=
+      `<div style="text-align:center;padding:.5rem;color:#16a34a;font-weight:600">✓ Thema abgeschlossen! Weiter mit dem nächsten Thema.</div>`;
+  },400);
+}
+
+function restart(){
+  state={cur:null,curId:null,mcs:0,mcp:0,done:new Set(),pts:0};
+  document.getElementById('topicsel').value='';
+  document.getElementById('qpanel').style.display='none';
+  document.getElementById('fpanel').style.display='none';
+  document.getElementById('rpanel').style.display='none';
+  document.getElementById('donepanel').style.display='none';
+  Array.from(document.getElementById('topicsel').options).forEach(o=>{
+    if(o.text.startsWith('✓ '))o.text=o.text.substring(2);
+  });
+  updProg();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+updProg();
+</script>
+</body>
+</html>
